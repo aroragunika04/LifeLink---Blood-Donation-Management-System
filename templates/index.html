@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LifeLink Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- ================= Header with Buttons ================= -->
+    <header>
+        <div class="header-container">
+            <div class="branding">
+                <h1>LifeLink</h1>
+                <p>Connecting Donors and Recipients</p>
+            </div>
+            <div class="header-buttons">
+                <div class="card" onclick="location.href='/donor'">
+                    <h2>Donor</h2>
+                    <p>List yourself as a donor</p>
+                </div>
+                <div class="card" onclick="location.href='/recipient'">
+                    <h2>Recipient</h2>
+                    <p>Find compatible donors</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= Facts Section ================= -->
+    
+    <section class="facts">
+        <div class="fact-card">
+            <img src="{{ url_for('static', filename='images/blood_donation.png') }}" alt="Blood Donation">
+            <h3>One donation can save 3 lives</h3>
+            <p>Every blood donation is precious and can help multiple patients.</p>
+        </div>
+        <div class="fact-card">
+            <img src="{{ url_for('static', filename='images/safe.png') }}" alt="Safe Donation">
+            <h3>Safe & Easy</h3>
+            <p>Blood donation is safe, quick, and requires minimal effort.</p>
+        </div>
+        <div class="fact-card">
+            <img src="{{ url_for('static', filename='images/life.png') }}" alt="Life">
+            <h3>Help Save Lives</h3>
+            <p>Your contribution makes a real difference for patients and families.</p>
+        </div>
+        <div class="fact-card">
+            <img src="{{ url_for('static', filename='images/heart.png') }}" alt="Heart">
+            <h3>Be a Hero</h3>
+            <p>Donating blood is a simple way to be someone’s hero today.</p>
+        </div>
+        <div class="fact-card">
+    <h3>Myths & Facts</h3>
+    <div class="myth-fact-card">
+        <p><strong>Myth:</strong> You can donate blood anytime.</p>
+        <p><strong>Fact:</strong> Donors must wait at least 3 months between donations.</p>
+    </div>
+    <div class="myth-fact-card">
+        <p><strong>Myth:</strong> Blood donation is painful.</p>
+        <p><strong>Fact:</strong> Only a small pinch is felt; most donors feel fine.</p>
+    </div>
+    <div class="myth-fact-card">
+        <p><strong>Myth:</strong> Only adults can donate.</p>
+        <p><strong>Fact:</strong> Age limits vary; usually 18-65 years.</p>
+    </div>
+    <div class="myth-fact-card">
+        <p><strong>Myth:</strong> Donated blood can transmit diseases.</p>
+        <p><strong>Fact:</strong> Screening ensures safety of all donations.</p>
+    </div>
+</div>
+    </section>
+</body>
+</html>

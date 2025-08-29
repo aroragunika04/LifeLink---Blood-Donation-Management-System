@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Recipient Page</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+    <a href="/" class="back-btn">← Back</a>
+    <h1>Find Donors</h1>
+
+    <form method="POST">
+        <input type="text" name="name" placeholder="Recipient Name" required>
+        <select name="blood_group" required>
+            <option value="" disabled selected>Select Blood Group</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+        </select>
+        <input type="text" name="city" placeholder="City" required>
+        <select name="urgency" required>
+            <option value="" disabled selected>Select Urgency</option>
+            <option value="Critical">Critical</option>
+            <option value="Moderate">Moderate</option>
+            <option value="Routine">Routine</option>
+        </select>
+        <button type="submit">Find Donor</button>
+    </form>
+
+    {% if message %}
+        <p>{{ message }}</p>
+    {% endif %}
+
+    {% if results %}
+        {% for res in results %}
+            <div class="result">
+                <div class="recipient-card">
+                    <h3>Recipient Details</h3>
+                    <p><strong>Name:</strong> {{ res.recipient.name }}</p>
+                    <p><strong>Blood Group:</strong> {{ res.recipient.blood_group }}</p>
+                    <p><strong>City:</strong> {{ res.recipient.city }}</p>
+                    <p><strong>Urgency:</strong> {{ res.recipient.urgency }}</p>
+                </div>
+
+                <h3>Matched Donors</h3>
+                <div class="donor-cards">
+                    {% if res.matches[0] == 'No compatible donors found' %}
+                        <p>No compatible donors found.</p>
+                    {% else %}
+                        {% for d in res.matches %}
+                            <div class="donor-card">
+                                <p><strong>Name:</strong> {{ d.name }}</p>
+                                <p><strong>Blood Group:</strong> {{ d.blood_group }}</p>
+                                <p><strong>City:</strong> {{ d.city }}</p>
+                                <p class="mobile"><strong>Mobile:</strong> {{ d.mobile }}</p>
+                                <p><strong>Available:</strong> {{ d.available }}</p>
+
+                                {% if d.available %}
+                                    <form method="POST" action="{{ url_for('select_donor') }}">
+                                        <input type="hidden" name="donor_name" value="{{ d.name }}">
+                                        <button type="submit">Select Donor</button>
+                                    </form>
+                                {% else %}
+                                    <p><em>Already selected</em></p>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    {% endif %}
+</div>
+</body>
+</html>

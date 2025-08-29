@@ -1,0 +1,332 @@
+/* ================= Reset & Base ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+body {
+    background: #f0f2f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* ================= Header ================= */
+header {
+    background: linear-gradient(135deg, #bd2d1d, #da2e2e);
+    color: white;
+    padding: 2rem 3rem;
+}
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.branding h1 {
+    font-size: 4rem;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-shadow: 3px 3px 8px rgba(0,0,0,0.3);
+}
+.branding p {
+    font-size: 1.6rem;
+    font-weight: 700;
+    font-style: italic;
+    margin-top: 0.3rem;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+}
+
+/* ================= Header Buttons ================= */
+.header-buttons {
+    display: flex;
+    gap: 1.5rem;
+}
+.header-buttons .card {
+    background: #ffe5e5;
+    width: 250px;  /* wider */
+    height: 100px; /* shorter */
+    padding: 1rem;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    cursor: pointer;
+    border: 2px solid #380a05; /* border added */
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.header-buttons .card h2 {
+    font-size: 1.5rem;
+    color: #e74c3c;
+    margin-bottom: 0.3rem;
+    font-weight: 700;
+}
+.header-buttons .card p {
+    font-size: 1rem;
+    color: #555;
+}
+.header-buttons .card:hover {
+    background: #f48080; /* different from LifeLink background */
+    color: white;
+    border-color: #290200;
+    transform: translateY(-10px) scale(1.05);
+}
+.header-buttons .card:hover h2,
+.header-buttons .card:hover p {
+    color: white;
+    transform: scale(1.05);
+}
+
+/* ================= Facts ================= */
+
+.facts {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 2rem auto;
+    gap: 2rem;
+}
+.fact-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+.fact-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 20px 35px rgba(0,0,0,0.25);
+}
+.fact-card img {
+    width: 100%; /* fill card width */
+    height: 180px; /* increase size */
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 1rem;
+}
+.fact-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    color: #e74c3c;
+}
+.fact-card p {
+    font-size: 1rem;
+    color: #555;
+}
+.myth-fact-card {
+    background-color: #f9f9f9;  /* light background */
+    border-left: 4px solid #e74c3c; /* small colored accent */
+    padding: 15px;
+    margin-bottom: 15px; /* space between cards */
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+/* ================= Donor & Recipient Option Cards ================= */
+.options {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2.5rem;
+    margin-bottom: 3rem;
+}
+
+.card {
+    background: linear-gradient(145deg, #ffe5e5, #fff0f0);
+    width: 220px;
+    padding: 2rem 1.5rem;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.card h2 {
+    color: #e74c3c;
+    margin-bottom: 1rem;
+    font-size: 1.6rem;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+.card p {
+    font-size: 1rem;
+    color: #555;
+    transition: all 0.3s ease;
+}
+.card:hover {
+    background: linear-gradient(145deg, #e74c3c, #ff6b6b);
+    color: white;
+}
+.card:hover h2,
+.card:hover p {
+    color: white;
+    transform: scale(1.05);
+}
+
+/* ================= Donor & Recipient Result Cards ================= */
+.donor-cards,
+.recipient-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1rem;
+    justify-content: center;
+}
+
+.donor-card,
+.recipient-card {
+    background: linear-gradient(145deg, #fff0f0, #ffe5e5);
+    padding: 1.2rem 1rem;
+    border-radius: 20px;
+    flex: 1 1 220px; /* responsive width */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    transition: all 0.3s ease;
+    text-align: left;
+}
+.donor-card:hover,
+.recipient-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.18);
+}
+
+.donor-card p,
+.recipient-card p {
+    margin: 0.3rem 0;
+    font-weight: 500;
+    color: #333;
+}
+
+/* Optional: Add icon style for mobile/phone */
+.donor-card .mobile,
+.recipient-card .mobile {
+    display: flex;
+    align-items: center;
+}
+
+
+
+/* ================= Form Container ================= */
+.container {
+    max-width: 600px;
+    margin: 3rem auto;
+    background: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+.container h1 {
+    color: #e74c3c;
+    margin-bottom: 2rem;
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 800;
+}
+
+/* ================= Forms ================= */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+input, select {
+    padding: 0.8rem;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+input:focus, select:focus {
+    border-color: #e74c3c;
+    box-shadow: 0 0 8px rgba(231, 76, 60, 0.4);
+    outline: none;
+}
+button {
+    padding: 1rem;
+    border: none;
+    border-radius: 10px;
+    background: #e74c3c;
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+button:hover {
+    background: #c0392b;
+    transform: scale(1.05);
+}
+
+/* ================= Messages ================= */
+.message {
+    background: #dff0d8;
+    color: #3c763d;
+    padding: 1rem;
+    border-radius: 10px;
+    text-align: center;
+    margin-top: 1rem;
+    font-weight: 500;
+}
+
+/* ================= Recipient Result ================= */
+.result {
+    background: #ecf0f1;
+    padding: 1.5rem;
+    border-radius: 15px;
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+}
+.result:hover {
+    
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+.matches {
+    margin-top: 0.5rem;
+    padding-left: 1rem;
+}
+.matches ul {
+    list-style: none;
+    padding-left: 0;
+}
+.matches li {
+    padding: 0.3rem 0;
+}
+
+/* ================= Back Button ================= */
+.back-btn {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    padding: 0.5rem 1rem;
+    background: #e74c3c;
+    color: white;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+.back-btn:hover {
+    background: #c0392b;
+    transform: scale(1.05);
+}
+
+/* ================= Responsive Adjustments ================= */
+@media (max-width: 768px) {
+    .facts {
+        flex-direction: column;
+        align-items: center;
+    }
+    .options {
+        flex-direction: column;
+        align-items: center;
+    }
+    .card, .fact-card {
+        width: 80%;
+    }
+}
